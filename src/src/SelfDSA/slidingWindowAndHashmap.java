@@ -1,11 +1,11 @@
 package SelfDSA;
-import javax.print.DocFlavor;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import java.util.Arrays;
 
-public class slidingWindow {
+public class slidingWindowAndHashmap {
 
   public static int sumGreaterThanEqualToTarget(int[] arr, int target) {
     int minLength = Integer.MAX_VALUE;
@@ -104,13 +104,48 @@ public class slidingWindow {
     for (char c: str.toCharArray()) {
       countCharacterMap.put(c,countCharacterMap.getOrDefault(c, 0) + 1);
     }
-    for(Map.Entry<Character, Integer> entry: countCharacterMap.entrySet()) {
-      Integer value = entry.getValue();
-      if (value == 1) {
-        return entry.getKey();
+    for (char c : str.toCharArray()) {
+      if (countCharacterMap.get(c) == 1) {
+        return c;
       }
     }
     return '\0';
+  }
+
+  public static int[] twoSumUnsorted(int[] arr, int target) {
+    if (arr.length == 0) {
+      return new int[]{-1, -1};
+    }
+    Map<Integer, Integer> mapKeyValue = new HashMap<>();
+    mapKeyValue.put(arr[0], 0);
+    for (int i = 1; i < arr.length; i++) {
+      int missingValue = target - arr[i];
+      if (mapKeyValue.containsKey(missingValue)) {
+        return new int[]{mapKeyValue.get(missingValue), i};
+      }
+      mapKeyValue.put(arr[i], i);
+    }
+    return new int[]{-1, -1};
+  }
+
+  public static int longestConsecutiveSequence(int[] arr) {
+    Set<Integer> set = new HashSet<Integer>();
+    for (int i = 0; i < arr.length; i++) {
+      set.add(arr[i]);
+    }
+    int maxLength = 0;
+    for(Integer num : set) {
+      if (!set.contains(num-1)) {
+        int current = num;
+        int length = 1;
+        while(set.contains(current+1)) {
+          current++;
+          length++;
+        }
+        maxLength = Math.max(maxLength, length);
+      }
+    }
+    return maxLength;
   }
 
   public static void main(String[] args) {
@@ -125,5 +160,16 @@ public class slidingWindow {
     System.out.println("First ocurrance of unique char in apple -> " + firstCharacterWith1Frequency("aapple")); // Returns 'l'
     System.out.println("First ocurrance of unique char in swiss -> " + firstCharacterWith1Frequency("swiss"));  // Returns 'w'
     System.out.println("First ocurrance of unique char in aabbcc -> " + firstCharacterWith1Frequency("aabbcc"));
+    int[] result = twoSumUnsorted(new int[]{2, 7, 9, 11, 4}, 13);
+
+    System.out.println("Find the target index from array. Target is 13 and array is: " + Arrays.toString(result));
+    int[] arr1 = {100, 4, 200, 1, 3, 2};
+    System.out.println("Input: [100,4,200,1,3,2] → Longest Consecutive: " + longestConsecutiveSequence(arr1));
+
+    int[] arr2 = {5, 11, 9, 6, 7, 8, 13, 21, 22};
+    System.out.println("Input: [5,11,9,6,7,8,13,21,22] → Longest Consecutive: " + longestConsecutiveSequence(arr2));
+
+    int[] arr3 = {0, 3, 7, 2, 5, 8, 4, 6, 0, 1};
+    System.out.println("Input: [0,3,7,2,5,8,4,6,0,1] → Longest Consecutive: " + longestConsecutiveSequence(arr3));
   }
 }
